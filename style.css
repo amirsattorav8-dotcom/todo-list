@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: aliceblue;
+  color: black;
+}
+
+/* Главный контейнер */
+.box1 {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 24px;
+  padding-right: 16px;
+  padding-bottom: 24px;
+  padding-left: 16px;
+}
+
+/* Шапка */
+.box2 {
+  margin-bottom: 24px;
+}
+
+.box3 {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  font-size: 32px;
+}
+
+.box4 {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  color: gray;
+}
+
+/* Блок статистики */
+.box5 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.box6 {
+  flex: 1;
+  min-width: 150px;
+  padding-top: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+  padding-left: 16px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 1px 2px 6px lightgray;
+}
+
+.box7 {
+  display: block;
+  font-size: 22px;
+  font-weight: bold;
+  color: dodgerblue;
+}
+
+.box8 {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: gray;
+}
+
+/* Форма задачи */
+.box9 {
+  margin-bottom: 16px;
+  padding-top: 20px;
+  padding-right: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 1px 2px 6px lightgray;
+}
+
+.box10 {
+  margin-top: 4px;
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.box11 {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  color: dimgray;
+}
+
+/* Поля ввода */
+.box12 {
+  width: 100%;
+  margin-bottom: 12px;
+  padding-top: 10px;
+  padding-right: 12px;
+  padding-bottom: 10px;
+  padding-left: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: black;
+  background-color: white;
+  border: 1px solid darkgray;
+  border-radius: 8px;
+}
+
+/* Ряд кнопок */
+.box13 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Главная кнопка */
+.box14 {
+  padding-top: 10px;
+  padding-right: 20px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  font-size: 15px;
+  color: white;
+  background-color: dodgerblue;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Поиск и фильтры */
+.box15 {
+  margin-bottom: 16px;
+}
+
+.box16 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.box17 {
+  padding-top: 8px;
+  padding-right: 16px;
+  padding-bottom: 8px;
+  padding-left: 16px;
+  font-size: 14px;
+  color: dimgray;
+  background-color: white;
+  border: 1px solid darkgray;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.box18 {
+  padding-top: 8px;
+  padding-right: 16px;
+  padding-bottom: 8px;
+  padding-left: 16px;
+  font-size: 14px;
+  color: white;
+  background-color: dodgerblue;
+  border: 1px solid dodgerblue;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Список задач */
+.box19 {
+  display: grid;
+  gap: 12px;
+}
+
+.box20 {
+  padding-top: 16px;
+  padding-right: 20px;
+  padding-bottom: 16px;
+  padding-left: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 1px 2px 6px lightgray;
+}
+
+.box21 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.box22 {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.box23 {
+  margin-top: 8px;
+  margin-bottom: 8px;
+  color: dimgray;
+}
+
+.box24 {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: gray;
+}
+
+/* Статусы */
+.box25 {
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-bottom: 4px;
+  padding-left: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: darkorange;
+  background-color: lightyellow;
+  border-radius: 20px;
+}
+
+.box26 {
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-bottom: 4px;
+  padding-left: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: blue;
+  background-color: lightblue;
+  border-radius: 20px;
+}
+
+.box27 {
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-bottom: 4px;
+  padding-left: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: green;
+  background-color: lightgreen;
+  border-radius: 20px;
+}
+
+/* Кнопки в карточке */
+.box28 {
+  padding-top: 8px;
+  padding-right: 14px;
+  padding-bottom: 8px;
+  padding-left: 14px;
+  font-size: 14px;
+  color: blue;
+  background-color: aliceblue;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.box29 {
+  padding-top: 8px;
+  padding-right: 14px;
+  padding-bottom: 8px;
+  padding-left: 14px;
+  font-size: 14px;
+  color: red;
+  background-color: mistyrose;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Сообщение, если задач нет */
+.box30 {
+  padding-top: 32px;
+  padding-right: 16px;
+  padding-bottom: 32px;
+  padding-left: 16px;
+  text-align: center;
+  color: gray;
+  background-color: white;
+  border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .box1 {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .box3 {
+    font-size: 26px;
+  }
+
+  .box6 {
+    width: 100%;
+  }
+}

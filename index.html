@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Менеджер задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="box1">
+    <header class="box2">
+      <h1 class="box3">Менеджер задач</h1>
+      <p class="box4">Планируйте дела и следите за временем выполнения</p>
+    </header>
+
+    <section class="box5">
+      <div class="box6">
+        <span class="box7" id="statTotal">0</span>
+        <span class="box8">Всего задач</span>
+      </div>
+      <div class="box6">
+        <span class="box7" id="statDone">0</span>
+        <span class="box8">Выполненных</span>
+      </div>
+      <div class="box6">
+        <span class="box7" id="statActive">0</span>
+        <span class="box8">Активных</span>
+      </div>
+      <div class="box6">
+        <span class="box7" id="statWaiting">0</span>
+        <span class="box8">В ожидании</span>
+      </div>
+      <div class="box6">
+        <span class="box7" id="statTime">0 минут</span>
+        <span class="box8">Общее время</span>
+      </div>
+    </section>
+
+    <section class="box9">
+      <h2 class="box10" id="formTitle">Новая задача</h2>
+
+      <label class="box11" for="titleInput">Название</label>
+      <input class="box12" type="text" id="titleInput" placeholder="Например: изучить JavaScript">
+
+      <label class="box11" for="descriptionInput">Описание</label>
+      <textarea class="box12" id="descriptionInput" rows="3" placeholder="Что нужно сделать"></textarea>
+
+      <label class="box11" for="dateInput">Дата выполнения</label>
+      <input class="box12" type="date" id="dateInput">
+
+      <div class="box13">
+        <button class="box14" type="button" id="saveButton">Добавить задачу</button>
+        <button class="box28" type="button" id="cancelButton" hidden>Отмена</button>
+      </div>
+    </section>
+
+    <section class="box15">
+      <input class="box12" type="text" id="searchInput" placeholder="Поиск по названию">
+      <div class="box16" id="filterBox">
+        <button class="box18" type="button" data-filter="all">Все</button>
+        <button class="box17" type="button" data-filter="active">Активные</button>
+        <button class="box17" type="button" data-filter="done">Выполненные</button>
+        <button class="box17" type="button" data-filter="waiting">Ожидающие</button>
+      </div>
+    </section>
+
+    <section class="box19" id="taskList"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
