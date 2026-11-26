@@ -7,6 +7,9 @@ let currentFilter = "all";
 // Id задачи, которую сейчас редактируем (null, если добавляем новую)
 let editingId = null;
 
+// Таймеры активных задач, которые сейчас на экране
+let timers = [];
+
 // Элементы страницы
 let titleInput = document.getElementById("titleInput");
 let descriptionInput = document.getElementById("descriptionInput");
@@ -118,6 +121,35 @@ function formatDuration(ms) {
     text = text + minutes + " " + getWord(minutes, "минута", "минуты", "минут");
   }
   return text;
+}
+
+// Время таймера из миллисекунд в формат 01:05:09
+function formatTimer(ms) {
+  if (ms < 0) {
+    ms = 0;
+  }
+  let totalSeconds = Math.floor(ms / 1000);
+  let hours = Math.floor(totalSeconds / 3600);
+  let minutes = Math.floor((totalSeconds % 3600) / 60);
+  let seconds = totalSeconds % 60;
+  if (hours < 10) {
+    hours = "0" + hours;
+  }
+  if (minutes < 10) {
+    minutes = "0" + minutes;
+  }
+  if (seconds < 10) {
+    seconds = "0" + seconds;
+  }
+  return hours + ":" + minutes + ":" + seconds;
+}
+
+// Обновление таймеров активных задач (вызывается каждую секунду)
+function updateTimers() {
+  for (let i = 0; i < timers.length; i++) {
+    let ms = Date.now() - timers[i].startTime;
+    timers[i].element.textContent = "Продолжительность: " + formatTimer(ms);
+  }
 }
 
 // Очистка формы и возврат в режим добавления
@@ -295,6 +327,7 @@ function setFilter(name) {
 // Показ списка задач с учётом фильтра и поиска
 function showTasks() {
   taskList.innerHTML = "";
+  timers = [];
   let searchText = searchInput.value.toLowerCase();
   let shown = 0;
 
@@ -342,6 +375,9 @@ function showTasks() {
       if (task.status == "done") {
         durationText = formatDuration(task.duration);
       }
+      if (task.status == "active") {
+        durationText = formatTimer(Date.now() - task.startTime);
+      }
       let lines = [
         "Дата: " + formatDate(task.date),
         "Начало: " + formatTime(task.startTime),
@@ -353,6 +389,11 @@ function showTasks() {
         line.className = "box24";
         line.textContent = lines[j];
         card.appendChild(line);
+
+        // Строку продолжительности активной задачи обновляет таймер
+        if (task.status == "active" && j == 3) {
+          timers.push({ element: line, startTime: task.startTime });
+        }
       }
 
       // Кнопки задачи
@@ -427,6 +468,9 @@ for (let i = 0; i < filterButtons.length; i++) {
     setFilter(button.getAttribute("data-filter"));
   });
 }
+
+// Таймер обновляется раз в секунду
+setInterval(updateTimers, 1000);
 
 // Запуск приложения
 loadTasks();
