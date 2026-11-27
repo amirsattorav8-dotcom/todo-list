@@ -102,14 +102,15 @@ function formatTime(ms) {
   return hours + ":" + minutes;
 }
 
-// Продолжительность из миллисекунд в текст
+// Продолжительность из миллисекунд в текст (часы, минуты, секунды)
 function formatDuration(ms) {
-  let totalMinutes = Math.floor(ms / 60000);
-  if (totalMinutes < 1) {
-    return "меньше минуты";
+  let totalSeconds = Math.floor(ms / 1000);
+  if (totalSeconds < 1) {
+    return "0 секунд";
   }
-  let hours = Math.floor(totalMinutes / 60);
-  let minutes = totalMinutes % 60;
+  let hours = Math.floor(totalSeconds / 3600);
+  let minutes = Math.floor((totalSeconds % 3600) / 60);
+  let seconds = totalSeconds % 60;
   let text = "";
   if (hours > 0) {
     text = hours + " " + getWord(hours, "час", "часа", "часов");
@@ -119,6 +120,12 @@ function formatDuration(ms) {
       text = text + " ";
     }
     text = text + minutes + " " + getWord(minutes, "минута", "минуты", "минут");
+  }
+  if (seconds > 0) {
+    if (text != "") {
+      text = text + " ";
+    }
+    text = text + seconds + " " + getWord(seconds, "секунда", "секунды", "секунд");
   }
   return text;
 }
@@ -403,7 +410,6 @@ function showTasks() {
       let startButton = document.createElement("button");
       startButton.className = "box28";
       startButton.textContent = "Начать";
-      startButton.disabled = task.status != "waiting";
       startButton.addEventListener("click", function () {
         startTask(task.id);
       });
@@ -411,7 +417,6 @@ function showTasks() {
       let finishButton = document.createElement("button");
       finishButton.className = "box28";
       finishButton.textContent = "Завершить";
-      finishButton.disabled = task.status != "active";
       finishButton.addEventListener("click", function () {
         finishTask(task.id);
       });
@@ -430,8 +435,14 @@ function showTasks() {
         deleteTask(task.id);
       });
 
-      buttonRow.appendChild(startButton);
-      buttonRow.appendChild(finishButton);
+      // Начать показываем только ожидающей задаче
+      if (task.status == "waiting") {
+        buttonRow.appendChild(startButton);
+      }
+      // Завершить показываем только выполняющейся задаче
+      if (task.status == "active") {
+        buttonRow.appendChild(finishButton);
+      }
       buttonRow.appendChild(editButton);
       buttonRow.appendChild(deleteButton);
       card.appendChild(buttonRow);
